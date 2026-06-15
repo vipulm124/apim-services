@@ -1,0 +1,67 @@
+version: "3.9"
+
+
+
+x-common: &common
+  env_file: .env
+  restart: unless-stopped
+  networks:
+    - smartmarket
+
+services:
+  product-svc:
+    build:
+      context: .
+      dockerfile: services/product-svc/Dockerfile.local
+    ports:
+      - "8001:8001"
+    <<: *common
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8001/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  
+  inventory-svc:
+    build:
+      context: .
+      dockerfile: services/inventory-svc/Dockerfile.local
+    ports:
+      - "8002:8002"
+    <<: *common
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8002/health"]
+      interval: 15s
+      timeout: 5s
+
+      retries: 3
+  order-svc:
+    build:
+      context: .
+      dockerfile: services/order-svc/Dockerfile.local
+    ports:
+      - "8003:8003"
+    <<: *common
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8003/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+  
+  ai-svc:
+    build:
+      context: .
+      dockerfile: services/ai-svc/Dockerfile.local
+    ports:
+      - "8004:8004"
+    <<: *common
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8004/health"]
+      interval: 15s
+      timeout: 5s
+      retries: 3
+
+
+networks:
+  smartmarket:
+    driver: bridge

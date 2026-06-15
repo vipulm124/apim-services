@@ -1,0 +1,22 @@
+[project]
+name = "apim-user"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "python-jose[cryptography]>=3.5.0",
+]
+
+[tool.uv.workspace]
+members = [
+    "services/product-svc",
+    "services/inventory-svc",
+    "services/order-svc",
+    "services/ai-svc",
+]
+
+[dependency-groups]
+dev = [
+    "ruff>=0.15.15",
+]
